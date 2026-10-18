@@ -3,6 +3,8 @@
  * This file is part of OpenServBus plugin for FacturaScripts
  * Copyright (C) 2021-2025 Carlos Garcia Gomez <carlos@facturascripts.com>
  * Copyright (C) 2021 Jerónimo Pedro Sánchez Manzano <socger@gmail.com>
+ * Copyright (C) 2026 Oko Digital Experts, S.L.L. (Okodex)
+ * @author Alexis Serafín <alexis@okodex.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as
@@ -158,10 +160,10 @@ class Vehicle extends ModelClass
         }
 
         // Comprobamos que el código se ha introducido correctamente
-        if (!empty($this->cod_vehicle) && 1 !== \preg_match('/^[A-Z0-9_\+\.\-]{1,10}$/i', $this->cod_vehicle)) {
+        if (!empty($this->cod_vehicle) && 1 !== \preg_match('/^[A-Z0-9_\+\.\-]{1,6}$/i', $this->cod_vehicle)) {
             Tools::log()->error(
                 'invalid-alphanumeric-code',
-                ['%value%' => $this->cod_vehicle, '%column%' => 'cod_vehicle', '%min%' => '1', '%max%' => '10']
+                ['%value%' => $this->cod_vehicle, '%column%' => 'cod_vehicle', '%min%' => '1', '%max%' => '6']
             );
             return false;
         }

@@ -145,10 +145,10 @@ class EmployeeOpen extends ModelClass
         }
 
         // Comprobamos que el código de empleado si se ha introducido correctamente
-        if (!empty($this->cod_employee) && 1 !== preg_match('/^[A-Z0-9_\+\.\-]{1,10}$/i', $this->cod_employee)) {
+        if (!empty($this->cod_employee) && 1 !== preg_match('/^[A-Z0-9_\+\.\-]{1,6}$/i', $this->cod_employee)) {
             Tools::log()->error(
                 'invalid-alphanumeric-code',
-                ['%value%' => $this->cod_employee, '%column%' => 'cod_employee', '%min%' => '1', '%max%' => '10']
+                ['%value%' => $this->cod_employee, '%column%' => 'cod_employee', '%min%' => '1', '%max%' => '6']
             );
             return false;
         }
@@ -179,9 +179,15 @@ class EmployeeOpen extends ModelClass
     // Comprobar si está creado como conductor
     protected function comprobarSiEsConductor(): void
     {
+        // en un alta todavía no hay id: no puede haber conductor que apunte a este empleado
+        if (empty($this->idemployee)) {
+            $this->driver_yn = 0;
+            return;
+        }
+
         $sql = ' SELECT COUNT(*) AS cuantos '
             . ' FROM drivers '
-            . ' WHERE drivers.idemployee = ' . $this->idemployee;
+            . ' WHERE drivers.idemployee = ' . (int)$this->idemployee;
 
         $registros = static::db()->select($sql);
         foreach ($registros as $fila) {
