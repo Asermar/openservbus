@@ -179,9 +179,15 @@ class EmployeeOpen extends ModelClass
     // Comprobar si está creado como conductor
     protected function comprobarSiEsConductor(): void
     {
+        // en un alta todavía no hay id: no puede haber conductor que apunte a este empleado
+        if (empty($this->idemployee)) {
+            $this->driver_yn = 0;
+            return;
+        }
+
         $sql = ' SELECT COUNT(*) AS cuantos '
             . ' FROM drivers '
-            . ' WHERE drivers.idemployee = ' . $this->idemployee;
+            . ' WHERE drivers.idemployee = ' . (int)$this->idemployee;
 
         $registros = static::db()->select($sql);
         foreach ($registros as $fila) {
