@@ -92,6 +92,7 @@ class EmployeeAttendanceManagement extends ModelClass
     {
         new AbsenceReason();
         new EmployeeOpen();
+        new IdentificationMean();
         return parent::install();
     }
 
