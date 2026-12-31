@@ -1,0 +1,17 @@
+{
+    "User": {
+        "compatibilidad.md": {
+            "title": "Compatibilidad: qué versión de FacturaScripts necesita cada versión de OpenServBus",
+            "title_short": "Compatibilidad",
+            "permalink": "compatibilidad",
+            "ordernum": 20,
+            "icon": "fa-solid fa-list-check",
+            "color": "primary",
+            "keywords": "compatibilidad,requisitos,versión mínima,FacturaScripts 2026,PHP,PostgreSQL,qué versión instalar,4.05,4.06",
+            "controllers": "ConfigOpenServBus",
+            "visibility": true,
+            "idpublication": 5495
+        }
+    },
+    "Dev": {}
+}
