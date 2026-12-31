@@ -21,7 +21,6 @@
 namespace FacturaScripts\Test\Plugins;
 
 use FacturaScripts\Core\Base\DataBase;
-use FacturaScripts\Core\DbQuery;
 use FacturaScripts\Core\DbUpdater;
 use FacturaScripts\Plugins\OpenServBus\Model\EmployeeAttendanceManagement;
 use FacturaScripts\Plugins\OpenServBus\Model\IdentificationMean;
@@ -79,7 +78,16 @@ final class EmployeeAttendanceManagementInstallTest extends TestCase
         $existing = [];
         foreach (self::TABLES as $table) {
             $existing[$table] = $db->tableExists($table);
-            if ($existing[$table] && DbQuery::table($table)->count() > 0) {
+            if (false === $existing[$table]) {
+                continue;
+            }
+
+            // DbQuery::count() devuelve 0 también si la consulta falla; un COUNT correcto siempre da una fila
+            $rows = $db->select('SELECT COUNT(*) AS total FROM ' . $table);
+            if (empty($rows)) {
+                $this->fail('No se ha podido leer la tabla ' . $table . ': no se retira sin saber si tiene datos.');
+            }
+            if ((int)$rows[0]['total'] > 0) {
                 $this->fail('La tabla ' . $table . ' tiene datos: este test la borraría. Usa una base vacía.');
             }
         }
